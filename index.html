@@ -360,6 +360,13 @@
         }
 
         /* Container do Liquid Cursor Reveal */
+        .hero-reveal-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
         .hero-reveal-wrapper {
             position: relative;
             width: 100%;
@@ -421,6 +428,22 @@
             color: var(--cnd-gold);
             font-size: 1rem;
             animation: pulseWave 2.2s infinite ease-in-out;
+        }
+
+        #inicio p.hero-photo-caption {
+            text-align: center;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.88);
+            font-style: italic;
+            margin: 0;
+            padding: 0 8px;
+        }
+
+        #inicio p.hero-photo-caption strong {
+            color: var(--cnd-gold);
+            font-weight: 600;
+            font-style: normal;
         }
 
         @keyframes pulseWave {
@@ -812,7 +835,7 @@
             .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .hero-content { text-align: center; }
             .hero-subtags { justify-content: center; }
-            .hero-reveal-wrapper { max-width: 460px; margin: 0 auto; }
+            .hero-reveal-column { max-width: 460px; margin: 0 auto; }
             #inicio h1 { font-size: 2.4rem; }
         }
 
@@ -901,15 +924,21 @@
                     </a>
                 </div>
 
-                <div class="hero-reveal-wrapper" id="heroRevealContainer">
-                    <canvas id="liquid-canvas"></canvas>
-                    <div class="reveal-caption-badge">
-                        <i class="fas fa-user-doctor" style="margin-right: 6px; color: var(--cnd-gold);"></i>
-                        Por trás do jaleco, existe um ser humano
+                <div class="hero-reveal-column">
+                    <div class="hero-reveal-wrapper" id="heroRevealContainer">
+                        <canvas id="liquid-canvas"></canvas>
+                        <div class="reveal-caption-badge">
+                            <i class="fas fa-user-doctor" style="margin-right: 6px; color: var(--cnd-gold);"></i>
+                            Por trás do jaleco, existe um ser humano
+                        </div>
+                        <div class="reveal-hint" id="revealHint">
+                            <span><i class="fas fa-hand-pointer" style="margin-right: 8px;"></i> Passe o cursor sobre a imagem para revelar o lado humano por trás do profissional</span>
+                        </div>
                     </div>
-                    <div class="reveal-hint" id="revealHint">
-                        <span><i class="fas fa-hand-pointer" style="margin-right: 8px;"></i> Passe o cursor sobre a imagem para revelar o lado humano por trás do profissional</span>
-                    </div>
+
+                    <p class="hero-photo-caption">
+                        “Por trás de cada conduta técnica, <strong>existe uma pessoa</strong>. Dar uma notícia difícil também dói em quem fala, e reconhecer nossos próprios limites é o primeiro passo para cuidar com humanidade.”
+                    </p>
                 </div>
             </div>
         </section>
@@ -1831,7 +1860,7 @@
 
                 function drawFluidTrail() {
                     trailCtx.globalCompositeOperation = 'source-over';
-                    trailCtx.fillStyle = 'rgba(0, 0, 0, 0.018)';
+                    trailCtx.fillStyle = 'rgba(0, 0, 0, 0.015)';
                     trailCtx.fillRect(0, 0, trailSize, trailSize);
 
                     if (mouse.active && mouse.x >= 0 && mouse.x <= 1 && mouse.y >= 0 && mouse.y <= 1) {
